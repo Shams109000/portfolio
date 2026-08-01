@@ -1,50 +1,93 @@
 import React from "react";
 import { Grid, Card, CardContent, Typography } from "@mui/material";
 
+const fallbackImage = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+    <rect width="120" height="120" rx="24" fill="#e3f2fd" />
+    <circle cx="60" cy="50" r="24" fill="#90caf9" />
+    <path d="M32 96c6-17 20-27 28-27s22 10 28 27" fill="#42a5f5" />
+    <text x="60" y="108" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#1565c0">Skill</text>
+  </svg>
+`)}`;
 
 const skills = [
-  { name: "HTML", image: "https://cdn.pixabay.com/photo/2017/08/05/11/16/logo-2582748_640.png" },
-  { name: "CSS", image: "https://images.javatpoint.com/csspages/images/css-tutorial.png" },
-  { name: "Bootstrap", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Bootstrap_logo.svg/800px-Bootstrap_logo.svg.png" },
+  { name: "HTML", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original-wordmark.svg" },
+  { name: "CSS", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original-wordmark.svg" },
   { name: "JavaScript", image: "https://quintagroup.com/cms/js/js-image/javascript-logo.png" },
-  { name: "React JS", image: "https://miro.medium.com/v2/resize:fit:1000/1*Yafu7ihc1LFuP4azerAa4w.png" },
-  { name: "Redux", image: "https://avatars.githubusercontent.com/u/13142323?v=4" },
-  { name: "MUI", image: "https://svgmix.com/uploads/5b99f5-material-ui.svg" },
-  { name: "Node JS", image: "https://images.credly.com/images/51aeb74b-ec87-4069-93fc-0ea449c8d77f/node.png" },
-  { name: "MongoDB", image: "https://camo.githubusercontent.com/e2219317cf5e191a42545b0e3ebff6e0a11887ab6e233fbd6833a43d914af9bc/68747470733a2f2f7777772e646573757669742e636f6d2f77702d636f6e74656e742f75706c6f6164732f323032312f30332f6d6f6e676f64622d69636f6e2e706e67" },
+  { name: "React JS", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original-wordmark.svg" },
+  { name: "Redux", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg" },
+  { name: "MUI", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/materialui/materialui-original.svg" },
+  { name: "Node JS", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original-wordmark.svg" },
+  { name: "MongoDB", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original-wordmark.svg" },
+  {
+    name: "Git",
+    image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original-wordmark.svg"
+  },
 ];
 
 const SkillsSection = React.memo(() => {
   return (
-    <section style={{ padding: "2rem 0" }}>
-      <Typography variant="h4" align="center" gutterBottom>
-        Skills
-      </Typography>
+    <section
+      style={{
+        padding: "4rem 0",
+      }}
+    >
+      <Typography
+  variant="h3"
+  sx={{
+    textAlign: "center",
+    fontWeight: 700,
+    mb: 5,
+    color: "#1976d2",
+    fontSize: {
+      xs: "2rem",
+      md: "3rem",
+    },
+  }}
+>
+  My Skills
+</Typography>
       <Grid container spacing={2}>
         {skills.map((skill, index) => (
-          <Grid item xs={12} sm={6} md={3} key={index}>
+          <Grid item xs={6} sm={4} md={3} key={index}>
             <Card
-              elevation={3}
+              elevation={0}
               sx={{
                 textAlign: "center",
-                background: "linear-gradient(135deg, #f0f4f8, #c6e0f5)",
-                transition: "transform 0.3s, box-shadow 0.3s",
+                p: 2,
+                borderRadius: "20px",
+                background: "#fff",
+                border: "1px solid #e3e3e3",
+                transition: "all 0.35s ease",
+                cursor: "pointer",
+
                 "&:hover": {
-                  transform: "scale(1.1)", 
-                  boxShadow: "0 8px 24px rgba(0, 0, 0, 0.3)", 
+                  transform: "translateY(-10px)",
+                  boxShadow: "0 15px 35px rgba(25,118,210,.2)",
+                  borderColor: "#1976d2",
                 },
-                marginBottom: "1.5rem", 
+
+                "&:hover": {
+                  transform: "translateY(-10px) scale(1.03)",
+                  boxShadow: "0 15px 35px rgba(25,118,210,.2)",
+                  borderColor: "#1976d2",
+                },
               }}
             >
               <CardContent>
                 <img
                   src={skill.image}
-                  alt={`${skill.name} logo`} 
+                  alt={skill.name}
                   loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.src = fallbackImage;
+                  }}
                   style={{
-                    width: "70px", 
-                    height: "70px", 
-                    marginBottom: "1rem",
+                    width: 70,
+                    height: 70,
+                    objectFit: "contain",
+                    transition: "transform .35s ease",
+                    marginBottom: 16,
                   }}
                 />
                 <Typography variant="h6" sx={{ color: "#333" }}>{skill.name}</Typography>

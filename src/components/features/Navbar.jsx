@@ -1,101 +1,121 @@
 import React from "react";
-import AppBar from "@mui/material/AppBar";
-import Box from "@mui/material/Box";
-import Toolbar from "@mui/material/Toolbar";
-import IconButton from "@mui/material/IconButton";
-import Menu from "@mui/material/Menu";
+import {
+  AppBar,
+  Toolbar,
+  Box,
+  Button,
+  IconButton,
+  Menu,
+  MenuItem,
+  Container,
+  Typography,
+} from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-import Container from "@mui/material/Container";
-import Button from "@mui/material/Button";
-import { Link } from 'react-scroll'; // Import Link from react-scroll
+import { Link } from "react-scroll";
 
 const pages = [
-  { name: "Home", href: "landing" }, // Use a scroll reference instead of a href for Home
-  { name: "About Me", href: "about" },
-  { name: "Projects", href: "projects" },
+  { name: "Home", href: "landing" },
+  { name: "About", href: "about" },
   { name: "Skills", href: "skills" },
+  { name: "Projects", href: "projects" },
 ];
 
-function Navbar() {
+export default function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
 
-  const handleOpenNavMenu = (event) => {
-    setAnchorElNav(event.currentTarget);
-  };
-
-  const handleCloseNavMenu = () => {
-    setAnchorElNav(null);
-  };
-
   return (
-    <AppBar position="static" sx={{ background: "#00796b", color: "#ffffff" }}>
+    <AppBar
+      position="fixed"
+      elevation={0}
+      sx={{
+        background: "rgba(25,118,210,.75)",
+        backdropFilter: "blur(15px)",
+        borderBottom: "1px solid rgba(255,255,255,.15)",
+      }}
+    >
       <Container maxWidth="xl">
-        <Toolbar disableGutters>
-          <IconButton
-            size="large"
-            aria-label="menu"
-            aria-controls="menu-appbar"
-            aria-haspopup="true"
-            onClick={handleOpenNavMenu}
-            sx={{ display: { xs: "flex", md: "none" }, color: "white" }}
-          >
-            <MenuIcon />
-          </IconButton>
+        <Toolbar>
 
-          <Menu
-            id="menu-appbar"
-            anchorEl={anchorElNav}
-            anchorOrigin={{
-              vertical: "bottom",
-              horizontal: "left",
+          {/* Logo */}
+
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 700,
+              flexGrow: 1,
+              letterSpacing: 2,
+              cursor: "pointer",
             }}
-            keepMounted
-            transformOrigin={{
-              vertical: "top",
-              horizontal: "left",
-            }}
-            open={Boolean(anchorElNav)}
-            onClose={handleCloseNavMenu}
           >
-            {pages.map((page) => (
-              <Link
-                key={page.name}
-                to={page.href}
-                smooth={true} 
-                duration={500} 
-                style={{ textDecoration: "none" }} 
-              >
-                <Button
-                  onClick={handleCloseNavMenu} 
-                  sx={{ my: 2, color: "black", display: "block" }}
+            SHAMS
+          </Typography>
+
+          {/* Mobile */}
+
+          <Box sx={{ display: { xs: "flex", md: "none" } }}>
+            <IconButton
+              color="inherit"
+              onClick={(e) => setAnchorElNav(e.currentTarget)}
+            >
+              <MenuIcon />
+            </IconButton>
+
+            <Menu
+              anchorEl={anchorElNav}
+              open={Boolean(anchorElNav)}
+              onClose={() => setAnchorElNav(null)}
+            >
+              {pages.map((page) => (
+                <MenuItem
+                  key={page.name}
+                  onClick={() => setAnchorElNav(null)}
                 >
-                  {page.name}
-                </Button>
-              </Link>
-            ))}
-          </Menu>
+                  <Link
+                    to={page.href}
+                    smooth
+                    duration={500}
+                    offset={-80}
+                  >
+                    {page.name}
+                  </Link>
+                </MenuItem>
+              ))}
+            </Menu>
+          </Box>
 
-          <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
+          {/* Desktop */}
+
+          <Box sx={{ display: { xs: "none", md: "flex" }, gap: 1 }}>
             {pages.map((page) => (
               <Link
                 key={page.name}
                 to={page.href}
-                smooth={true}
+                smooth
+                spy
+                offset={-80}
                 duration={500}
-                style={{ textDecoration: "none" }}
+                activeClass="activeLink"
               >
                 <Button
-                  sx={{ my: 2, color: "white", display: "block" }}
+                  sx={{
+                    color: "#fff",
+                    px: 2,
+                    borderRadius: "30px",
+                    transition: "0.3s",
+
+                    "&:hover": {
+                      bgcolor: "rgba(255,255,255,0.15)",
+                    },
+                  }}
                 >
                   {page.name}
                 </Button>
               </Link>
             ))}
           </Box>
+
         </Toolbar>
       </Container>
     </AppBar>
   );
 }
-
-export default Navbar;
