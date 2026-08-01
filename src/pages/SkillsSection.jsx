@@ -33,20 +33,20 @@ const SkillsSection = React.memo(() => {
       }}
     >
       <Typography
-  variant="h3"
-  sx={{
-    textAlign: "center",
-    fontWeight: 700,
-    mb: 5,
-    color: "#1976d2",
-    fontSize: {
-      xs: "2rem",
-      md: "3rem",
-    },
-  }}
->
-  My Skills
-</Typography>
+        variant="h3"
+        sx={{
+          textAlign: "center",
+          fontWeight: 700,
+          mb: 5,
+          color: "#1976d2",
+          fontSize: {
+            xs: "2rem",
+            md: "3rem",
+          },
+        }}
+      >
+        My Skills
+      </Typography>
       <Grid container spacing={2}>
         {skills.map((skill, index) => (
           <Grid item xs={6} sm={4} md={3} key={index}>
@@ -60,12 +60,6 @@ const SkillsSection = React.memo(() => {
                 border: "1px solid #e3e3e3",
                 transition: "all 0.35s ease",
                 cursor: "pointer",
-
-                "&:hover": {
-                  transform: "translateY(-10px)",
-                  boxShadow: "0 15px 35px rgba(25,118,210,.2)",
-                  borderColor: "#1976d2",
-                },
 
                 "&:hover": {
                   transform: "translateY(-10px) scale(1.03)",
