@@ -41,6 +41,10 @@ const LandingPage = () => {
           xs={12}
           lg={6}
           className="d-flex flex-column justify-content-center"
+          style={{
+            paddingLeft: "clamp(1.5rem, 5vw, 5rem)",
+            paddingRight: "1.5rem",
+          }}
         >
           <motion.div
             initial={{ opacity: 0, x: -80 }}

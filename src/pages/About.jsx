@@ -91,7 +91,7 @@ const About = () => {
               transition={{ duration: 0.8 }}
             >
               <AnimatedImage
-                src="/portfolio/about.jpg"
+                src="/portfolio/about.png"
               />
             </motion.div>
           </Grid>
