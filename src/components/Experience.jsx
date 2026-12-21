@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Briefcase, Calendar, CheckCircle2, Building2, UserCheck } from 'lucide-react';
+import { Briefcase, Calendar, CheckCircle2, Building2, UserCheck, ArrowUpRight } from 'lucide-react';
 import { EXPERIENCE } from '../data/portfolioData';
 
 export default function Experience() {
@@ -47,16 +47,29 @@ export default function Experience() {
                 <span className="badge-muted">{EXPERIENCE.focus}</span>
               </div>
 
-              <h3 className="exp-title">{EXPERIENCE.focus}</h3>
+              <h3 className="exp-title">{EXPERIENCE.designation}</h3>
 
               <div className="exp-org-row">
-                <span className="badge-placeholder" title="Update in src/data/portfolioData.js">
-                  <Building2 size={13} />
-                  {EXPERIENCE.companyName}
-                </span>
-                <span className="badge-placeholder" title="Update in src/data/portfolioData.js">
+                {EXPERIENCE.companyUrl ? (
+                  <a
+                    href={EXPERIENCE.companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="badge-company-link"
+                  >
+                    <Building2 size={14} />
+                    {EXPERIENCE.companyName}
+                    <ArrowUpRight size={13} />
+                  </a>
+                ) : (
+                  <span className={EXPERIENCE.companyIsPlaceholder ? 'badge-placeholder' : 'badge-muted'}>
+                    <Building2 size={13} />
+                    {EXPERIENCE.companyName}
+                  </span>
+                )}
+                <span className={EXPERIENCE.designationIsPlaceholder ? 'badge-placeholder' : 'badge-muted'}>
                   <UserCheck size={13} />
-                  {EXPERIENCE.designation}
+                  {EXPERIENCE.focus}
                 </span>
               </div>
 

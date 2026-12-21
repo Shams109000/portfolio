@@ -65,11 +65,11 @@ export const ABOUT = {
 export const EXPERIENCE = {
   period: '11 July 2024 – 11 July 2025',
   duration: '1 Year',
-  // [EDIT] Replace placeholders below with your verified offer letter / relieving letter details
-  companyName: '[Company Name — Add Verified Name]',
-  companyIsPlaceholder: true,
-  designation: '[Official Designation]',
-  designationIsPlaceholder: true,
+  companyName: 'Step To Soft Private Limited',
+  companyUrl: 'https://www.steptosoft.com/',
+  companyIsPlaceholder: false,
+  designation: 'Full-Stack Developer (MERN)',
+  designationIsPlaceholder: false,
   focus: 'Frontend & Backend Development',
   summary:
     'One year of hands-on professional experience contributing primarily across both frontend and backend web application development — shipping features, integrating REST APIs, managing database operations, and improving application reliability.',
@@ -476,9 +476,10 @@ export const TIMELINE = [
     type: 'experience',
     period: '11 July 2024 – 11 July 2025',
     badge: 'Professional Experience · 1 Year',
-    title: 'Frontend & Backend Development',
-    institution: '[Company Name] · [Official Designation]',
-    meta: 'Industry Exposure',
+    title: 'Full-Stack Developer (MERN)',
+    institution: 'Step To Soft Private Limited',
+    institutionUrl: 'https://www.steptosoft.com/',
+    meta: 'Frontend & Backend',
     description:
       'One year of hands-on professional experience developing and maintaining web application features across frontend and backend, REST APIs, database operations, and cloud integrations.',
   },

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { GraduationCap, Briefcase } from 'lucide-react';
+import { GraduationCap, Briefcase, ArrowUpRight } from 'lucide-react';
 import { TIMELINE, JOURNEY_STEPS } from '../data/portfolioData';
 
 export default function EducationJourney() {
@@ -52,7 +52,19 @@ export default function EducationJourney() {
 
               <h3 className="timeline-title">{item.title}</h3>
               <div className="timeline-inst">
-                <span>{item.institution}</span>
+                {item.institutionUrl ? (
+                  <a
+                    href={item.institutionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="timeline-inst-link"
+                  >
+                    {item.institution}
+                    <ArrowUpRight size={14} />
+                  </a>
+                ) : (
+                  <span>{item.institution}</span>
+                )}
                 <span className="tech-pill" style={{ fontSize: '0.7rem', color: 'var(--teal)' }}>
                   {item.meta}
                 </span>
