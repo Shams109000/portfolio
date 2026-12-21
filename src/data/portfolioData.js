@@ -16,7 +16,7 @@ export const PROFILE = {
   email: 'shamsalam804@gmail.com',
   github: 'https://github.com/Shams109000',
   linkedin: 'https://www.linkedin.com/in/md-shams-alam-ansari-28b458189/',
-  resumeUrl: asset('SHAMS_CV.pdf'),
+  resumeUrl: asset('MD_Shams_Alam_Ansari_Experience_Resume.pdf'),
   portraitUrl: asset('about.png'),
   availabilityText: 'Open to Full-Stack Developer Opportunities',
   yearsExperience: '1 Year',
