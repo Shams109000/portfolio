@@ -1,16 +1,44 @@
-import { BrowserRouter as Router } from 'react-router-dom';
-import LandingPage from './pages/LandigPage.jsx';
-import  Navbar  from './components/features/Navbar.jsx';
-import  Footer  from './components/features/footer.jsx';
+import { MotionConfig } from 'framer-motion';
+import CustomCursor from './components/CustomCursor';
+import ScrollProgress from './components/ScrollProgress';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Experience from './components/Experience';
+import Skills from './components/Skills';
+import Projects from './components/Projects';
+import EducationJourney from './components/EducationJourney';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
 
-function App() {
+export default function App() {
   return (
-    <Router>
-      <Navbar />
-      <LandingPage />  
-      <Footer />
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <div className="portfolio-shell">
+        <div className="ambient-grid" aria-hidden="true" />
+        <div className="ambient-spotlight" aria-hidden="true" />
+        <CustomCursor />
+        <ScrollProgress />
+        <Navbar />
+
+        <main>
+          <Hero />
+          <div className="section-divider" />
+          <About />
+          <div className="section-divider" />
+          <Experience />
+          <div className="section-divider" />
+          <Skills />
+          <div className="section-divider" />
+          <Projects />
+          <div className="section-divider" />
+          <EducationJourney />
+          <div className="section-divider" />
+          <Contact />
+        </main>
+
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }
-
-export default App;
